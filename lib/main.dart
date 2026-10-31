@@ -1,10 +1,4 @@
-import 'package:deliapp/pages/home_page/home_screen.dart';
-import 'package:deliapp/pages/home_page/shipping_item_card.dart';
-import 'package:deliapp/pages/splash_screen.dart';
-import 'package:deliapp/pages/startup_screen.dart';
 import 'package:deliapp/routing/app_router.dart';
-import 'package:deliapp/theme/app_theme.dart';
-import 'package:deliapp/theme/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';

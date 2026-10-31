@@ -5,6 +5,7 @@ import 'package:deliapp/pages/promos_page/promos_screen.dart';
 import 'package:deliapp/pages/home_page/recent_shipping_items.dart';
 import 'package:deliapp/pages/home_page/shipping_item_card.dart';
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:go_router/go_router.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -36,6 +37,26 @@ class _HomeScreenState extends State<HomeScreen> {
             hintText: 'Search Shipping',
             shadowColor: WidgetStateProperty.all(Colors.white),
             backgroundColor: WidgetStateProperty.all(Colors.white),
+          ),
+          Row(
+            children: [
+              GestureDetector(
+                onTap: () => context.go("/bookdelivery"),
+                child: Container(
+                  padding: const EdgeInsets.all(16.0),
+                  // decoration: BoxDecoration(
+                  //   color: Colors.blue,
+                  //   borderRadius: BorderRadius.circular(8.0),
+                  // ),
+                  child: Column(
+                    children: [
+                      FaIcon(FontAwesomeIcons.accusoft),
+                      Text("Send Package"),
+                    ],
+                  ),
+                ),
+              ),
+            ],
           ),
           ShippingItemCard(),
           RecentShippingItems(),

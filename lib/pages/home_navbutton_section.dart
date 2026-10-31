@@ -35,9 +35,15 @@ class HomeNavbuttonSection extends StatelessWidget {
       //   }
       // },
       onDestinationSelected: (int newValue) {
+        if (newValue == 1) {
+          context.go('/track');
+          return;
+        }
+
+        final branchIndex = newValue == 0 ? 0 : newValue - 1;
         shell.goBranch(
-          newValue,
-          initialLocation: newValue == shell.currentIndex,
+          branchIndex,
+          initialLocation: branchIndex == shell.currentIndex,
         );
       },
       destinations: [

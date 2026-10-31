@@ -1,4 +1,5 @@
 import 'package:deliapp/pages/history_page/history_screen.dart';
+import 'package:deliapp/pages/home_page/book_delivery_screen.dart';
 import 'package:deliapp/pages/home_page/home_screen.dart';
 import 'package:deliapp/pages/main_screen.dart';
 import 'package:deliapp/pages/promos_page/promos_screen.dart';
@@ -17,6 +18,10 @@ GoRouter router() => GoRouter(
     GoRoute(
       path: AppRoute.trackingshipment,
       builder: (context, state) => const ShippmentTrackingScreen(),
+    ),
+    GoRoute(
+      path: AppRoute.bookdelivery,
+      builder: (context, state) => const BookDeliveryScreen(),
     ),
     StatefulShellRoute.indexedStack(
       branches: [
