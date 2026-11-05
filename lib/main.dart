@@ -1,5 +1,6 @@
 import 'package:deliapp/routing/app_router.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
 
@@ -18,7 +19,7 @@ void main() {
   //   bearing: 0,
   //   pitch: 0,
   // );
-  runApp(Myapp());
+  runApp(ProviderScope(child: Myapp()));
   // runApp(MaterialApp(home: MapWidget(viewport: viewport))));
   // runApp(MaterialApp(home: MapWidget(viewport: viewport)));
 }

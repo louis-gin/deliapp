@@ -21,7 +21,7 @@ GoRouter router() => GoRouter(
     ),
     GoRoute(
       path: AppRoute.bookdelivery,
-      builder: (context, state) => const BookDeliveryScreen(),
+      builder: (context, state) => BookDeliveryScreen(),
     ),
     StatefulShellRoute.indexedStack(
       branches: [
