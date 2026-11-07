@@ -1,26 +1,53 @@
 import 'package:deliapp/model/item.dart';
 
+enum PaymentMethod { cashOnPickup, cashOnDelivery }
+
 class Order {
   final int packageType;
-  final int packageWeight;
-  final Dimension packageDiemension;
+  final double packageWeight;
+  final Dimension packageDimension;
   final Location pickupLocation;
   final Location deliveryLocation;
-  final String deliveryInstruction = "";
+  final String deliveryInstruction;
+  final PaymentMethod paymentMethod;
 
-  Order({
+  const Order({
     required this.packageType,
-    required this.packageDiemension,
+    required this.packageDimension,
     required this.packageWeight,
     required this.deliveryLocation,
     required this.pickupLocation,
+    this.deliveryInstruction = '',
+    required this.paymentMethod,
   });
+
+  // Local payload shape; align keys and package IDs with the backend contract
+  // when submission is implemented. Weight is in kg, dimensions are in cm.
+  Map<String, dynamic> toJson() => {
+    'packageType': packageType,
+    'packageWeight': packageWeight,
+    'packageDimension': packageDimension.toJson(),
+    'pickupLocation': pickupLocation.toJson(),
+    'deliveryLocation': deliveryLocation.toJson(),
+    'deliveryInstruction': deliveryInstruction,
+    'paymentMethod': paymentMethod.name,
+  };
 }
 
 class Dimension {
-  final int length;
-  final int width;
-  final int height;
+  final double length;
+  final double width;
+  final double height;
 
-  Dimension({required this.length, required this.width, required this.height});
+  const Dimension({
+    required this.length,
+    required this.width,
+    required this.height,
+  });
+
+  Map<String, dynamic> toJson() => {
+    'length': length,
+    'width': width,
+    'height': height,
+  };
 }

@@ -13,15 +13,17 @@ class Item {
 }
 
 class Location {
-  final String longitude;
-  final String lattitude;
+  final double? longitude;
+  final double? latitude;
   final String address;
 
-  const Location({
-    required this.lattitude,
-    required this.longitude,
-    required this.address,
-  });
+  const Location({this.latitude, this.longitude, required this.address});
+
+  Map<String, dynamic> toJson() => {
+    'address': address,
+    if (latitude != null) 'latitude': latitude,
+    if (longitude != null) 'longitude': longitude,
+  };
 }
 
 enum OrderStatus { pending, processing, pickup, delivering, deliveried }
