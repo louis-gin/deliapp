@@ -1,3 +1,4 @@
+import 'package:deliapp/routing/app_route.dart';
 import 'package:deliapp/routing/app_router.dart';
 import 'package:deliapp/theme/colors.dart';
 import 'package:flutter/material.dart';
@@ -60,7 +61,7 @@ class StartupScreen extends StatelessWidget {
                         minimumSize: Size.fromHeight(50),
                         backgroundColor: Colors.white,
                       ),
-                      onPressed: () => context.go("/home"),
+                      onPressed: () => context.go(AppRoute.home),
                       child: Text(
                         "Get Started",
                         style: TextStyle(fontSize: 20, color: Colors.black),

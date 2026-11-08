@@ -1,3 +1,4 @@
+import 'package:deliapp/routing/app_route.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:go_router/go_router.dart';
@@ -60,7 +61,7 @@ class _TrackingDetailScreenState extends State<TrackingDetailScreen> {
                       foregroundColor: Colors.black,
                       iconSize: 15,
                     ),
-                    onPressed: () => context.go("/home"),
+                    onPressed: () => context.go(AppRoute.home),
                     icon: FaIcon(FontAwesomeIcons.arrowLeft),
                   ),
                 ),

@@ -3,6 +3,7 @@ import 'package:deliapp/model/item.dart';
 import 'package:deliapp/pages/home_page/location_picker_screen.dart';
 import 'package:deliapp/pages/common_widget/app_bar_widget.dart';
 import 'package:deliapp/pages/home_page/book_delivery_screen_vm.dart';
+import 'package:deliapp/routing/app_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -207,7 +208,7 @@ class BookDeliveryScreen extends ConsumerWidget {
     final state = ref.watch(bookDeliveryProvider);
     final vm = ref.read(bookDeliveryProvider.notifier);
     return Scaffold(
-      appBar: AppBarWidget(title: 'Book a Delivery'),
+      appBar: AppBarWidget(title: 'Book a Delivery', backRoute: AppRoute.home),
       body: Stepper(
         type: StepperType.horizontal,
         currentStep: state.currentStep,

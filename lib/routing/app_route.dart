@@ -5,4 +5,5 @@ abstract final class AppRoute {
   static const trackingshipment = '/track';
   static const history = '/history';
   static const promos = '/promos';
+  static const orderdetail = '/order';
 }

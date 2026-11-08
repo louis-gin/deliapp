@@ -3,8 +3,10 @@ import 'package:deliapp/pages/home_page/book_delivery_screen.dart';
 import 'package:deliapp/pages/home_page/home_screen.dart';
 import 'package:deliapp/pages/main_screen.dart';
 import 'package:deliapp/pages/promos_page/promos_screen.dart';
+import 'package:deliapp/pages/trackorder_page/order_detail_screen.dart';
 import 'package:deliapp/pages/trackorder_page/shippment_tracking_screen.dart';
 import 'package:deliapp/pages/startup_screen.dart';
+import 'package:deliapp/pages/trackorder_page/tracking_detail_screen.dart';
 import 'package:deliapp/routing/app_route.dart';
 import 'package:go_router/go_router.dart';
 
@@ -22,6 +24,10 @@ GoRouter router() => GoRouter(
     GoRoute(
       path: AppRoute.bookdelivery,
       builder: (context, state) => BookDeliveryScreen(),
+    ),
+    GoRoute(
+      path: AppRoute.orderdetail,
+      builder: (context, state) => OrderDetailScreen(),
     ),
     StatefulShellRoute.indexedStack(
       branches: [

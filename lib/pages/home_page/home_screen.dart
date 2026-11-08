@@ -4,6 +4,7 @@ import 'package:deliapp/pages/home_page/home_top_section.dart';
 import 'package:deliapp/pages/promos_page/promos_screen.dart';
 import 'package:deliapp/pages/home_page/recent_shipping_items.dart';
 import 'package:deliapp/pages/home_page/shipping_item_card.dart';
+import 'package:deliapp/routing/app_route.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:go_router/go_router.dart';
@@ -41,7 +42,7 @@ class _HomeScreenState extends State<HomeScreen> {
           Row(
             children: [
               GestureDetector(
-                onTap: () => context.go("/bookdelivery"),
+                onTap: () => context.go(AppRoute.bookdelivery),
                 child: Container(
                   padding: const EdgeInsets.all(16.0),
                   // decoration: BoxDecoration(
