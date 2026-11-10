@@ -1,5 +1,5 @@
-import 'package:deliapp/model/order.dart';
-import 'package:deliapp/model/item.dart';
+import 'package:deliapp/model/delivery.dart';
+import 'package:deliapp/model/location.dart';
 import 'package:deliapp/pages/home_page/location_picker_screen.dart';
 import 'package:deliapp/pages/common_widget/app_bar_widget.dart';
 import 'package:deliapp/pages/home_page/book_delivery_screen_vm.dart';
@@ -194,7 +194,7 @@ class BookDeliveryScreen extends ConsumerWidget {
             Text('Instructions: ${state.value(BookingField.instruction)}'),
           const SizedBox(height: 16),
           Text(
-            state.order == null
+            state.delivery == null
                 ? 'Create an order locally to prepare your delivery details.'
                 : 'Order created locally. It has not been submitted.',
           ),

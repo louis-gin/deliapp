@@ -18,3 +18,5 @@ class Delivery {
 }
 
 enum DeliveryStatus { orderPlaced, pickedUp, outForDelivery, delivered }
+
+enum PaymentMethod { cashOnPickup, cashOnDelivery }

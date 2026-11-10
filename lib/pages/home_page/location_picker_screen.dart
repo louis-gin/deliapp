@@ -1,4 +1,4 @@
-import 'package:deliapp/model/item.dart';
+import 'package:deliapp/model/location.dart';
 import 'package:flutter/material.dart';
 import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart' as mapbox;
 
@@ -62,6 +62,7 @@ class _LocationPickerScreenState extends State<LocationPickerScreen> {
           address: widget.address,
           latitude: latitude,
           longitude: longitude,
+          phoneNumber: "",
         ),
       );
     } catch (_) {

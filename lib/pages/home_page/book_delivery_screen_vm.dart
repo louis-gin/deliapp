@@ -1,5 +1,6 @@
-import 'package:deliapp/model/item.dart';
-import 'package:deliapp/model/order.dart';
+import 'package:deliapp/model/delivery.dart';
+import 'package:deliapp/model/location.dart';
+import 'package:deliapp/model/package.dart';
 import 'package:riverpod/riverpod.dart';
 
 enum BookingField {
@@ -22,7 +23,7 @@ class BookDeliveryState {
     this.errors = const {},
     this.packageError,
     this.paymentMethod = PaymentMethod.cashOnDelivery,
-    this.order,
+    this.delivery,
     this.locations = const {},
   });
 
@@ -33,7 +34,7 @@ class BookDeliveryState {
   final Map<BookingField, String> errors;
   final String? packageError;
   final PaymentMethod paymentMethod;
-  final Order? order;
+  final Delivery? delivery;
   final Map<BookingField, Location> locations;
 
   String value(BookingField field) => fields[field] ?? '';
@@ -45,7 +46,7 @@ class BookDeliveryState {
     Map<BookingField, String>? errors,
     String? packageError,
     PaymentMethod? paymentMethod,
-    Order? order,
+    Delivery? order,
     Map<BookingField, Location>? locations,
   }) => BookDeliveryState(
     packageList: packageList,
@@ -56,7 +57,7 @@ class BookDeliveryState {
     packageError: packageError,
     paymentMethod: paymentMethod ?? this.paymentMethod,
     // Any form edit or navigation invalidates the previously prepared order.
-    order: order,
+    delivery: order,
     locations: locations ?? this.locations,
   );
 }
@@ -154,7 +155,7 @@ class BookDeliveryScreenVm extends Notifier<BookDeliveryState> {
     }
   }
 
-  Order? createOrder() {
+  Delivery? createOrder() {
     for (var step = 0; step < 2; step++) {
       if (!_validate(step)) {
         state = state.copyWith(
@@ -166,26 +167,31 @@ class BookDeliveryScreenVm extends Notifier<BookDeliveryState> {
     }
     double number(BookingField field) =>
         double.parse(state.value(field).trim());
-    final order = Order(
-      packageType: state.packageType!,
-      packageWeight: number(BookingField.weight),
-      packageDimension: Dimension(
-        length: number(BookingField.length),
-        width: number(BookingField.width),
-        height: number(BookingField.height),
+    final order = Delivery(
+      package: Package(
+        packageType: state.packageType!,
+        packageWeight: number(BookingField.weight),
+        packageDimension: Dimension(
+          length: number(BookingField.length),
+          width: number(BookingField.width),
+          height: number(BookingField.height),
+        ),
       ),
       pickupLocation: Location(
         address: state.value(BookingField.pickupAddress).trim(),
         latitude: state.locations[BookingField.pickupAddress]?.latitude,
         longitude: state.locations[BookingField.pickupAddress]?.longitude,
+        phoneNumber: "",
       ),
       deliveryLocation: Location(
         address: state.value(BookingField.deliveryAddress).trim(),
         latitude: state.locations[BookingField.deliveryAddress]?.latitude,
         longitude: state.locations[BookingField.deliveryAddress]?.longitude,
+        phoneNumber: "",
       ),
       deliveryInstruction: state.value(BookingField.instruction).trim(),
-      paymentMethod: state.paymentMethod,
+      status: DeliveryStatus.orderPlaced,
+      // paymentMethod: state.paymentMethod,
     );
     state = state.copyWith(order: order);
     return order;
