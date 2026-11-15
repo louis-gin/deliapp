@@ -1,6 +1,10 @@
 import 'package:deliapp/model/location.dart';
 import 'package:deliapp/model/package.dart';
+import 'package:json_annotation/json_annotation.dart';
 
+part 'delivery.g.dart';
+
+@JsonSerializable()
 class Delivery {
   final Location pickupLocation;
   final Location deliveryLocation;
@@ -15,8 +19,27 @@ class Delivery {
     required this.status,
     required this.package,
   });
+
+  factory Delivery.fronJson(Map<String, dynamic> json) =>
+      _$DeliveryFromJson(json);
+
+  Map<String, dynamic> toJson() => _$DeliveryToJson(this);
 }
 
-enum DeliveryStatus { orderPlaced, pickedUp, outForDelivery, delivered }
+enum DeliveryStatus {
+  @JsonValue(0)
+  orderPlaced,
+  @JsonValue(1)
+  pickedUp,
+  @JsonValue(2)
+  outForDelivery,
+  @JsonValue(3)
+  delivered,
+}
 
-enum PaymentMethod { cashOnPickup, cashOnDelivery }
+enum PaymentMethod {
+  @JsonValue(0)
+  cashOnPickup,
+  @JsonValue(1)
+  cashOnDelivery,
+}

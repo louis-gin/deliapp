@@ -1,3 +1,8 @@
+import 'package:json_annotation/json_annotation.dart';
+
+part 'package.g.dart';
+
+@JsonSerializable()
 class Package {
   final int packageType;
   final double packageWeight;
@@ -8,8 +13,14 @@ class Package {
     required this.packageWeight,
     required this.packageDimension,
   });
+
+  factory Package.fromJson(Map<String, dynamic> json) =>
+      _$PackageFromJson(json);
+
+  Map<String, dynamic> toJson() => _$PackageToJson(this);
 }
 
+@JsonSerializable()
 class Dimension {
   final double length;
   final double width;
@@ -21,9 +32,8 @@ class Dimension {
     required this.height,
   });
 
-  Map<String, dynamic> toJson() => {
-    'length': length,
-    'width': width,
-    'height': height,
-  };
+  factory Dimension.fromJson(Map<String, dynamic> json) =>
+      _$DimensionFromJson(json);
+
+  Map<String, dynamic> toJson() => _$DimensionToJson(this);
 }

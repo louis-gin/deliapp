@@ -1,3 +1,4 @@
+import 'package:deliapp/model/bookdelivery_state.dart';
 import 'package:deliapp/model/delivery.dart';
 import 'package:deliapp/model/location.dart';
 import 'package:deliapp/model/package.dart';
@@ -14,53 +15,6 @@ enum BookingField {
 }
 
 // Keep raw input until validation so incomplete decimal input is not lost.
-class BookDeliveryState {
-  const BookDeliveryState({
-    required this.packageList,
-    this.currentStep = 0,
-    this.packageType,
-    this.fields = const {},
-    this.errors = const {},
-    this.packageError,
-    this.paymentMethod = PaymentMethod.cashOnDelivery,
-    this.delivery,
-    this.locations = const {},
-  });
-
-  final List<String> packageList;
-  final int currentStep;
-  final int? packageType;
-  final Map<BookingField, String> fields;
-  final Map<BookingField, String> errors;
-  final String? packageError;
-  final PaymentMethod paymentMethod;
-  final Delivery? delivery;
-  final Map<BookingField, Location> locations;
-
-  String value(BookingField field) => fields[field] ?? '';
-
-  BookDeliveryState copyWith({
-    int? currentStep,
-    int? packageType,
-    Map<BookingField, String>? fields,
-    Map<BookingField, String>? errors,
-    String? packageError,
-    PaymentMethod? paymentMethod,
-    Delivery? order,
-    Map<BookingField, Location>? locations,
-  }) => BookDeliveryState(
-    packageList: packageList,
-    currentStep: currentStep ?? this.currentStep,
-    packageType: packageType ?? this.packageType,
-    fields: fields ?? this.fields,
-    errors: errors ?? this.errors,
-    packageError: packageError,
-    paymentMethod: paymentMethod ?? this.paymentMethod,
-    // Any form edit or navigation invalidates the previously prepared order.
-    delivery: order,
-    locations: locations ?? this.locations,
-  );
-}
 
 class BookDeliveryScreenVm extends Notifier<BookDeliveryState> {
   @override
