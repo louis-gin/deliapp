@@ -1,10 +1,12 @@
-import 'package:deliapp/routing/app_router.dart';
+import 'package:deliapp/presentation/routing/app_router.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
 
-void main() {
+Future<void> main() async {
+  await dotenv.load();
   WidgetsFlutterBinding.ensureInitialized();
 
   // Pass your access token to MapboxOptions so you can load a map

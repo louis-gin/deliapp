@@ -1,10 +1,7 @@
-import 'package:deliapp/pages/history_page/history_screen.dart';
-import 'package:deliapp/pages/home_navbutton_section.dart';
-import 'package:deliapp/pages/home_page/home_top_section.dart';
-import 'package:deliapp/pages/promos_page/promos_screen.dart';
-import 'package:deliapp/pages/home_page/recent_shipping_items.dart';
-import 'package:deliapp/pages/home_page/shipping_item_card.dart';
-import 'package:deliapp/routing/app_route.dart';
+import 'package:deliapp/presentation/pages/home_page/home_top_section.dart';
+import 'package:deliapp/presentation/pages/home_page/recent_shipping_items.dart';
+import 'package:deliapp/presentation/pages/home_page/shipping_item_card.dart';
+import 'package:deliapp/presentation/routing/app_route.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:go_router/go_router.dart';

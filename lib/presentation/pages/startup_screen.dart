@@ -1,6 +1,6 @@
-import 'package:deliapp/routing/app_route.dart';
-import 'package:deliapp/routing/app_router.dart';
-import 'package:deliapp/theme/colors.dart';
+import 'package:deliapp/presentation/routing/app_route.dart';
+import 'package:deliapp/presentation/routing/app_router.dart';
+import 'package:deliapp/presentation/theme/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:slide_to_act/slide_to_act.dart';

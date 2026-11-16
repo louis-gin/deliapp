@@ -1,5 +1,5 @@
-import 'package:deliapp/model/location.dart';
-import 'package:deliapp/model/package.dart';
+import 'package:deliapp/domain/model/location.dart';
+import 'package:deliapp/domain/model/package.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 part 'delivery.g.dart';

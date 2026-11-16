@@ -1,4 +1,4 @@
-import 'package:deliapp/pages/home_page/shipping_item_card.dart';
+import 'package:deliapp/presentation/pages/home_page/shipping_item_card.dart';
 import 'package:flutter/material.dart';
 
 class RecentShippingItems extends StatefulWidget {

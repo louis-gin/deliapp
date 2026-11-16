@@ -1,9 +1,9 @@
 import 'dart:convert';
-import 'package:deliapp/model/item.dart';
+import 'package:deliapp/domain/model/item.dart';
 
-import 'package:deliapp/model/order.dart';
-import 'package:deliapp/pages/home_page/book_delivery_screen.dart';
-import 'package:deliapp/pages/home_page/book_delivery_screen_vm.dart';
+import 'package:deliapp/domain/model/order.dart';
+import 'package:deliapp/presentation/pages/home_page/book_delivery_screen.dart';
+import 'package:deliapp/presentation/pages/home_page/book_delivery_screen_vm.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';

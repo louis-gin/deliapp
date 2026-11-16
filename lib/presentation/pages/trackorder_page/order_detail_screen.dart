@@ -1,6 +1,6 @@
-import 'package:deliapp/pages/common_widget/app_bar_widget.dart';
-import 'package:deliapp/pages/common_widget/card_widget.dart';
-import 'package:deliapp/routing/app_route.dart';
+import 'package:deliapp/presentation/pages/common_widget/app_bar_widget.dart';
+import 'package:deliapp/presentation/pages/common_widget/card_widget.dart';
+import 'package:deliapp/presentation/routing/app_route.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/src/widgets/framework.dart';

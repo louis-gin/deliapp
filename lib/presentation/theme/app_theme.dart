@@ -1,4 +1,4 @@
-import 'package:deliapp/theme/colors.dart';
+import 'package:deliapp/presentation/theme/colors.dart';
 import 'package:flutter/material.dart';
 
 abstract final class AppTheme {

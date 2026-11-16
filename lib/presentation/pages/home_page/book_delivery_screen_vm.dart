@@ -1,7 +1,7 @@
-import 'package:deliapp/model/bookdelivery_state.dart';
-import 'package:deliapp/model/delivery.dart';
-import 'package:deliapp/model/location.dart';
-import 'package:deliapp/model/package.dart';
+import 'package:deliapp/domain/model/bookdelivery_state.dart';
+import 'package:deliapp/domain/model/delivery.dart';
+import 'package:deliapp/domain/model/location.dart';
+import 'package:deliapp/domain/model/package.dart';
 import 'package:riverpod/riverpod.dart';
 
 enum BookingField {

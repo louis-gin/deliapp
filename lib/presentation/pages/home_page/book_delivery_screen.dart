@@ -1,10 +1,10 @@
-import 'package:deliapp/model/bookdelivery_state.dart';
-import 'package:deliapp/model/delivery.dart';
-import 'package:deliapp/model/location.dart';
-import 'package:deliapp/pages/home_page/location_picker_screen.dart';
-import 'package:deliapp/pages/common_widget/app_bar_widget.dart';
-import 'package:deliapp/pages/home_page/book_delivery_screen_vm.dart';
-import 'package:deliapp/routing/app_route.dart';
+import 'package:deliapp/domain/model/bookdelivery_state.dart';
+import 'package:deliapp/domain/model/delivery.dart';
+import 'package:deliapp/domain/model/location.dart';
+import 'package:deliapp/presentation/pages/home_page/location_picker_screen.dart';
+import 'package:deliapp/presentation/pages/common_widget/app_bar_widget.dart';
+import 'package:deliapp/presentation/pages/home_page/book_delivery_screen_vm.dart';
+import 'package:deliapp/presentation/routing/app_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';

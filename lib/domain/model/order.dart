@@ -1,4 +1,4 @@
-import 'package:deliapp/model/item.dart';
+import 'package:deliapp/domain/model/item.dart';
 
 enum PaymentMethod { cashOnPickup, cashOnDelivery }
 

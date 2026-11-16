@@ -1,7 +1,5 @@
-import 'package:deliapp/model/item.dart';
-import 'package:deliapp/theme/colors.dart';
+import 'package:deliapp/presentation/theme/colors.dart';
 import 'package:flutter/material.dart';
-import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
 
 class ShippingItemCard extends StatefulWidget {
   const ShippingItemCard({super.key});
