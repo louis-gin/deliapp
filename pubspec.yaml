@@ -45,6 +45,7 @@ dependencies:
   mapbox_maps_flutter: 3.33.0
   dio: ^5.11.1
   flutter_dotenv: ^6.0.2
+  flutter_native_splash: ^2.4.7
 
 dev_dependencies:
   flutter_test:
@@ -61,7 +62,10 @@ dev_dependencies:
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
-
+flutter_native_splash:
+  android: true
+  ios: true
+  background_image: "assets/truck.jpg"
 # The following section is specific to Flutter packages.
 flutter:
 
