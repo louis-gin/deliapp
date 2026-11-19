@@ -1,6 +1,7 @@
 import 'package:deliapp/presentation/pages/common_widget/card_widget.dart';
 import 'package:deliapp/presentation/pages/home_page/shipping_item_card.dart';
 import 'package:deliapp/presentation/pages/trackorder_page/location_route_map.dart';
+import 'package:deliapp/presentation/pages/trackorder_page/route_location_map.dart';
 import 'package:deliapp/presentation/routing/app_route.dart';
 import 'package:deliapp/presentation/theme/colors.dart';
 import 'package:flutter/material.dart';
@@ -40,74 +41,66 @@ class _ShippmentTrackingScreenState extends State<ShippmentTrackingScreen> {
           IconButton(onPressed: null, icon: FaIcon(FontAwesomeIcons.info)),
         ],
       ),
-      body: Center(
-        child: SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: Column(
-            children: [
-              CardWidget(
-                customWiget: Column(
-                  children: [
-                    Row(
-                      children: [
-                        Icon(Icons.add_box),
-                        Column(
-                          children: [
-                            Text("In Transit"),
-                            Text("Arriving in 2 hours"),
-                          ],
+      body: SingleChildScrollView(
+        // scrollDirection: Axis.vertical,
+        child: Column(
+          children: [
+            CardWidget(
+              customWiget: Column(
+                children: [
+                  Row(
+                    children: [
+                      Icon(Icons.add_box),
+                      Column(
+                        children: [
+                          Text("In Transit"),
+                          Text("Arriving in 2 hours"),
+                        ],
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            CardWidget(
+              customWiget: SizedBox(
+                width: double.infinity,
+                height: 300,
+                child: Container(
+                  decoration: BoxDecoration(
+                    border: Border.all(color: Colors.red),
+                  ),
+                  child: startPoint != null && destination != null
+                      ? RouteLocationMap()
+                      : const Center(
+                          child: Text(
+                            'Provide shipment start and destination locations to show the route.',
+                          ),
                         ),
-                      ],
-                    ),
-                  ],
                 ),
               ),
-              // CardWidget(
-              //   customWiget: SizedBox(
-              //     width: double.infinity,
-              //     height: 300,
-              //     child: Container(
-              //       decoration: BoxDecoration(
-              //         border: Border.all(color: Colors.red),
-              //       ),
-              //       child: startPoint != null && destination != null
-              //           ? LocationRouteMap(
-              //               startPoint: startPoint!,
-              //               destination: destination!,
-              //             )
-              //           : const Center(
-              //               child: Text(
-              //                 'Provide shipment start and destination locations to show the route.',
-              //               ),
-              //             ),
-              //     ),
-              //   ),
-              // ),
-              CardWidget(
-                customWiget: Column(
-                  children: [
-                    Text("Delivery Address"),
-                    Column(
-                      children: [
-                        Text("123 Maddison Ave"),
-                        Text("New York, NY 10016"),
-                      ],
-                    ),
-                    Column(
-                      children: [
-                        Text("Estimated Delivery"),
-                        Text("Today, 2:30 PM - 4:30 PM"),
-                      ],
-                    ),
-                    ElevatedButton(
-                      onPressed: () {},
-                      child: Text("View Details"),
-                    ),
-                  ],
-                ),
+            ),
+            CardWidget(
+              customWiget: Column(
+                children: [
+                  Text("Delivery Address"),
+                  Column(
+                    children: [
+                      Text("123 Maddison Ave"),
+                      Text("New York, NY 10016"),
+                    ],
+                  ),
+                  Column(
+                    children: [
+                      Text("Estimated Delivery"),
+                      Text("Today, 2:30 PM - 4:30 PM"),
+                    ],
+                  ),
+                  ElevatedButton(onPressed: () {}, child: Text("View Details")),
+                ],
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );

@@ -56,8 +56,8 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ],
           ),
-          ShippingItemCard(),
-          RecentShippingItems(),
+          // ShippingItemCard(),
+          // RecentShippingItems(),
         ],
       ),
     );
