@@ -1,5 +1,6 @@
 import 'package:deliapp/domain/model/delivery.dart';
 import 'package:deliapp/domain/model/location.dart';
+import 'package:deliapp/infrastructure/apiresponse.dart';
 import 'package:deliapp/presentation/pages/home_page/book_delivery_screen_vm.dart';
 
 class BookDeliveryState {
@@ -13,6 +14,8 @@ class BookDeliveryState {
     this.paymentMethod = PaymentMethod.cashOnDelivery,
     this.delivery,
     this.locations = const {},
+    this.apiResponse,
+    this.isLoading = false,
   });
 
   final List<String> packageList;
@@ -24,7 +27,8 @@ class BookDeliveryState {
   final PaymentMethod paymentMethod;
   final Delivery? delivery;
   final Map<BookingField, Location> locations;
-
+  final ApiResponse? apiResponse;
+  final bool isLoading;
   String value(BookingField field) => fields[field] ?? '';
 
   BookDeliveryState copyWith({
@@ -36,6 +40,8 @@ class BookDeliveryState {
     PaymentMethod? paymentMethod,
     Delivery? order,
     Map<BookingField, Location>? locations,
+    ApiResponse? apiResponse,
+    bool? isLoading,
   }) => BookDeliveryState(
     packageList: packageList,
     currentStep: currentStep ?? this.currentStep,
@@ -47,5 +53,7 @@ class BookDeliveryState {
     // Any form edit or navigation invalidates the previously prepared order.
     delivery: order,
     locations: locations ?? this.locations,
+    apiResponse: apiResponse ?? this.apiResponse,
+    isLoading: isLoading ?? this.isLoading,
   );
 }

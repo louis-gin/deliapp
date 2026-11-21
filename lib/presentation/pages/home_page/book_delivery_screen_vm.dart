@@ -2,6 +2,7 @@ import 'package:deliapp/domain/model/bookdelivery_state.dart';
 import 'package:deliapp/domain/model/delivery.dart';
 import 'package:deliapp/domain/model/location.dart';
 import 'package:deliapp/domain/model/package.dart';
+import 'package:deliapp/infrastructure/service/delivery_service.dart';
 import 'package:riverpod/riverpod.dart';
 
 enum BookingField {
@@ -17,6 +18,7 @@ enum BookingField {
 // Keep raw input until validation so incomplete decimal input is not lost.
 
 class BookDeliveryScreenVm extends Notifier<BookDeliveryState> {
+  final DeliveryService deliveryService = DeliveryService();
   @override
   BookDeliveryState build() =>
       BookDeliveryState(packageList: ref.watch(packageTypesProvider));
@@ -109,18 +111,19 @@ class BookDeliveryScreenVm extends Notifier<BookDeliveryState> {
     }
   }
 
-  Delivery? createOrder() {
+  Future<Delivery?> createOrder() async {
+    state = state.copyWith(isLoading: true);
     for (var step = 0; step < 2; step++) {
       if (!_validate(step)) {
         state = state.copyWith(
           currentStep: step,
           packageError: state.packageError,
+          isLoading: false,
         );
         return null;
       }
     }
-    double number(BookingField field) =>
-        double.parse(state.value(field).trim());
+    int number(BookingField field) => int.parse(state.value(field).trim());
     final order = Delivery(
       package: Package(
         packageType: state.packageType!,
@@ -147,7 +150,15 @@ class BookDeliveryScreenVm extends Notifier<BookDeliveryState> {
       status: DeliveryStatus.orderPlaced,
       // paymentMethod: state.paymentMethod,
     );
-    state = state.copyWith(order: order);
+
+    final placeOrderResult = await deliveryService.placeDeliveryOrder(order);
+
+    state = state.copyWith(
+      order: placeOrderResult?.delivery,
+      apiResponse: placeOrderResult,
+      isLoading: false,
+    );
+
     return order;
   }
 }

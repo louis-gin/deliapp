@@ -5,7 +5,7 @@ part 'package.g.dart';
 @JsonSerializable()
 class Package {
   final int packageType;
-  final double packageWeight;
+  final int packageWeight;
   final Dimension packageDimension;
 
   Package({
@@ -22,9 +22,9 @@ class Package {
 
 @JsonSerializable()
 class Dimension {
-  final double length;
-  final double width;
-  final double height;
+  final int length;
+  final int width;
+  final int height;
 
   const Dimension({
     required this.length,

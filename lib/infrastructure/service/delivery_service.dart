@@ -1,4 +1,5 @@
 import 'package:deliapp/domain/model/delivery.dart';
+import 'package:deliapp/infrastructure/apiresponse.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 
@@ -15,11 +16,31 @@ class DeliveryService {
         throw StateError("Delivery data is null");
       }
 
-      final delivery = Delivery.fronJson(json);
+      final delivery = Delivery.fromJson(json);
 
       return delivery;
     } catch (e) {
       return null;
     }
+  }
+
+  Future<ApiResponse?> placeDeliveryOrder(Delivery delivery) async {
+    ApiResponse? data;
+
+    try {
+      var response = await _http.post("/delivery", data: delivery.toJson());
+      if (response.statusCode == 200) {
+        data = ApiResponse.fromJson(response.data);
+      } else {
+        data = ApiResponse(
+          isSuccess: false,
+          message: "api call return unsuccess!",
+        );
+      }
+    } catch (e) {
+      data = ApiResponse(isSuccess: false, message: "api calling went wrong!");
+    }
+
+    return data;
   }
 }

@@ -7,26 +7,27 @@ part of 'package.dart';
 // **************************************************************************
 
 Package _$PackageFromJson(Map<String, dynamic> json) => Package(
-      packageType: (json['packageType'] as num).toInt(),
-      packageWeight: (json['packageWeight'] as num).toDouble(),
-      packageDimension:
-          Dimension.fromJson(json['packageDimension'] as Map<String, dynamic>),
-    );
+  packageType: (json['packageType'] as num).toInt(),
+  packageWeight: (json['packageWeight'] as num).toInt(),
+  packageDimension: Dimension.fromJson(
+    json['packageDimension'] as Map<String, dynamic>,
+  ),
+);
 
 Map<String, dynamic> _$PackageToJson(Package instance) => <String, dynamic>{
-      'packageType': instance.packageType,
-      'packageWeight': instance.packageWeight,
-      'packageDimension': instance.packageDimension,
-    };
+  'packageType': instance.packageType,
+  'packageWeight': instance.packageWeight,
+  'packageDimension': instance.packageDimension,
+};
 
 Dimension _$DimensionFromJson(Map<String, dynamic> json) => Dimension(
-      length: (json['length'] as num).toDouble(),
-      width: (json['width'] as num).toDouble(),
-      height: (json['height'] as num).toDouble(),
-    );
+  length: (json['length'] as num).toInt(),
+  width: (json['width'] as num).toInt(),
+  height: (json['height'] as num).toInt(),
+);
 
 Map<String, dynamic> _$DimensionToJson(Dimension instance) => <String, dynamic>{
-      'length': instance.length,
-      'width': instance.width,
-      'height': instance.height,
-    };
+  'length': instance.length,
+  'width': instance.width,
+  'height': instance.height,
+};

@@ -17,6 +17,7 @@ GoRouter router() => GoRouter(
       builder: (context, state) => const StartupScreen(),
     ),
     GoRoute(
+      name: AppRoute.trackingshipment,
       path: AppRoute.trackingshipment,
       builder: (context, state) => const ShippmentTrackingScreen(),
     ),

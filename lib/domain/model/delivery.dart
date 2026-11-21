@@ -6,6 +6,7 @@ part 'delivery.g.dart';
 
 @JsonSerializable()
 class Delivery {
+  final String? orderId;
   final Location pickupLocation;
   final Location deliveryLocation;
   final String deliveryInstruction;
@@ -18,9 +19,10 @@ class Delivery {
     required this.pickupLocation,
     required this.status,
     required this.package,
+    this.orderId,
   });
 
-  factory Delivery.fronJson(Map<String, dynamic> json) =>
+  factory Delivery.fromJson(Map<String, dynamic> json) =>
       _$DeliveryFromJson(json);
 
   Map<String, dynamic> toJson() => _$DeliveryToJson(this);
