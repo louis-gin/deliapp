@@ -1,6 +1,7 @@
 import 'package:deliapp/domain/model/delivery.dart';
 import 'package:deliapp/domain/model/location.dart';
 import 'package:deliapp/domain/model/package.dart';
+import 'package:deliapp/infrastructure/service/delivery_service.dart';
 import 'package:deliapp/presentation/pages/home_page/current_shipping_items.dart';
 import 'package:deliapp/presentation/pages/home_page/home_top_section.dart';
 import 'package:deliapp/presentation/pages/home_page/recent_shipping_items.dart';
@@ -64,6 +65,44 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  final DeliveryService deliveryService = DeliveryService();
+
+  List<Delivery> data = [];
+  bool isLoading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    fetchDeliver();
+  }
+
+  Future<void> fetchDeliver() async {
+    try {
+      var result = await deliveryService.getDeliveryOrderHistory();
+
+      await Future.delayed(Duration(seconds: 5));
+      if (!mounted) return;
+
+      setState(() {
+        if (result?.isSuccess ?? false) {
+          data = result?.deliveries ?? [];
+        } else {
+          data = [];
+        }
+
+        isLoading = false;
+      });
+    } catch (e) {
+      if (!mounted) return;
+
+      setState(() {
+        data = [];
+
+        isLoading = false;
+      });
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     // return MaterialApp(
@@ -107,22 +146,39 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ],
             ),
-
-            Column(
-              spacing: 20,
-              children: [
-                CurrentShippingItems(
-                  currentDeliveries: sampleData
-                      .where((w) => w.status != DeliveryStatus.orderPlaced)
-                      .toList(),
-                ),
-                RecentShippingItems(
-                  recentItems: sampleData
-                      .where((w) => w.status == DeliveryStatus.orderPlaced)
-                      .toList(),
-                ),
-              ],
-            ),
+            isLoading
+                ? ColoredBox(
+                    color: Colors.white,
+                    child: Center(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          CircularProgressIndicator(),
+                          SizedBox(height: 12),
+                          Text('Loading map...'),
+                        ],
+                      ),
+                    ),
+                  )
+                : Column(
+                    spacing: 20,
+                    children: [
+                      CurrentShippingItems(
+                        currentDeliveries: data
+                            .where(
+                              (w) => w.status != DeliveryStatus.orderPlaced,
+                            )
+                            .toList(),
+                      ),
+                      RecentShippingItems(
+                        recentItems: data
+                            .where(
+                              (w) => w.status == DeliveryStatus.orderPlaced,
+                            )
+                            .toList(),
+                      ),
+                    ],
+                  ),
           ],
         ),
       ),

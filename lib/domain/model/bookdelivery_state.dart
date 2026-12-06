@@ -1,6 +1,6 @@
 import 'package:deliapp/domain/model/delivery.dart';
 import 'package:deliapp/domain/model/location.dart';
-import 'package:deliapp/infrastructure/apiresponse.dart';
+import 'package:deliapp/infrastructure/api_response.dart';
 import 'package:deliapp/presentation/pages/home_page/book_delivery_screen_vm.dart';
 
 class BookDeliveryState {

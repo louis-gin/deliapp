@@ -1,5 +1,6 @@
 import 'package:deliapp/domain/model/delivery.dart';
-import 'package:deliapp/infrastructure/apiresponse.dart';
+import 'package:deliapp/infrastructure/api_response.dart';
+import 'package:deliapp/infrastructure/backend_api_endpoint.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 
@@ -22,6 +23,62 @@ class DeliveryService {
     } catch (e) {
       return null;
     }
+  }
+
+  Future<ApiResponse?> getActiveDeliveryOrder() async {
+    ApiResponse? data;
+
+    try {
+      var response = await _http.get<Map<String, dynamic>>(
+        BackendApiRoutes.getCustomerActiveDelivery(),
+      );
+
+      if (response.statusCode == 200) {
+        final jsondata = response.data;
+
+        if (jsondata == null) {
+          throw StateError('Delivery response is empty');
+        }
+
+        data = ApiResponse.fromJson(jsondata);
+      } else {
+        data = ApiResponse(
+          isSuccess: false,
+          message: "api call return unsuccess!",
+        );
+      }
+    } catch (e) {
+      data = ApiResponse(isSuccess: false, message: "api calling went wrong!");
+    }
+
+    return data;
+  }
+
+  Future<ApiResponse?> getDeliveryOrderHistory() async {
+    ApiResponse? data;
+
+    try {
+      var response = await _http.get<Map<String, dynamic>>(
+        BackendApiRoutes.getCustomerDeliveryOrderHistory(),
+      );
+      if (response.statusCode == 200) {
+        final jsondata = response.data;
+
+        if (jsondata == null) {
+          throw StateError('Delivery response is empty');
+        }
+
+        data = ApiResponse.fromJson(jsondata);
+      } else {
+        data = ApiResponse(
+          isSuccess: false,
+          message: "api call return unsuccess!",
+        );
+      }
+    } catch (e) {
+      data = ApiResponse(isSuccess: false, message: "api calling went wrong!");
+    }
+    return data;
   }
 
   Future<ApiResponse?> placeDeliveryOrder(Delivery delivery) async {

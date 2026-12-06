@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'apiresponse.dart';
+part of 'api_response.dart';
 
 // **************************************************************************
 // JsonSerializableGenerator

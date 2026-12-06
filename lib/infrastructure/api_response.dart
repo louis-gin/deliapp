@@ -1,7 +1,7 @@
 import 'package:deliapp/domain/model/delivery.dart';
 import 'package:json_annotation/json_annotation.dart';
 
-part 'apiresponse.g.dart';
+part 'api_response.g.dart';
 
 @JsonSerializable()
 class ApiResponse {

@@ -7,7 +7,7 @@ part of 'delivery.dart';
 // **************************************************************************
 
 Delivery _$DeliveryFromJson(Map<String, dynamic> json) => Delivery(
-  deliveryInstruction: json['deliveryInstruction'] as String,
+  deliveryInstruction: json['deliveryInstruction'] as String?,
   deliveryLocation: Location.fromJson(
     json['deliveryLocation'] as Map<String, dynamic>,
   ),

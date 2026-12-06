@@ -9,12 +9,12 @@ class Delivery {
   final String? orderId;
   final Location pickupLocation;
   final Location deliveryLocation;
-  final String deliveryInstruction;
+  final String? deliveryInstruction;
   final DeliveryStatus status;
   final Package package;
 
   Delivery({
-    required this.deliveryInstruction,
+    this.deliveryInstruction,
     required this.deliveryLocation,
     required this.pickupLocation,
     required this.status,
